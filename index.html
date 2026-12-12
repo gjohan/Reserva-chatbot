@@ -1,1 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osteria Fiore | Asistente Virtual de Reservas</title>
+    
+    <!-- Tailwind CSS para diseño limpio y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display para elegancia editorial e Inter para legibilidad limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
 
+    <!-- Estilos del Webchat de Botpress -->
+    <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.9s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="relative min-h-screen w-full overflow-x-hidden bg-stone-950 text-stone-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- ===================================================================== -->
+    <!-- 1. IMAGEN ESTÁTICA DE FONDO DEL RESTAURANTE (RUTA RELATIVA VERCEL)    -->
+    <!-- ===================================================================== -->
+    <div class="fixed inset-0 z-0 overflow-hidden bg-gradient-to-br from-stone-900 via-stone-950 to-amber-950/40" aria-hidden="true">
+        <img 
+            src="./images/restaurante-bg.jpg"
+            onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2070&q=85';}else{this.style.display='none';}"
+            alt="Interior acogedor del restaurante Osteria Fiore"
+            class="h-full w-full object-cover object-center"
+        />
+
+        <!-- Velo degradado sutil para legibilidad impecable -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black/70"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. INTERFAZ MINIMALISTA Y DESPEJADA PARA DESTACAR EL CHATBOT          -->
+    <!-- ===================================================================== -->
+    <div class="relative z-10 flex min-h-screen flex-col justify-between px-6 py-7 sm:px-12 sm:py-10">
+        
+        <!-- Encabezado superior: Marca "Osteria Fiore" con copa de vino -->
+        <header class="flex items-center justify-between opacity-0 animate-fade-in-up" style="animation-delay: 80ms;">
+            <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-200/35 bg-black/35 text-amber-300 backdrop-blur-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 22h8"/>
+                        <path d="M12 15v7"/>
+                        <path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/>
+                    </svg>
+                </span>
+                <span class="font-serif text-xl sm:text-2xl tracking-[0.18em] uppercase text-white drop-shadow">
+                    Osteria Fiore
+                </span>
+            </div>
+        </header>
+
+        <!-- Centro despejado y aireado -->
+        <main class="my-auto mx-auto flex w-full max-w-2xl flex-col items-center text-center py-8 sm:py-12 opacity-0 animate-fade-in-up" style="animation-delay: 220ms;">
+            <p class="mb-4 text-xs font-medium uppercase tracking-[0.32em] text-amber-300 drop-shadow-sm">
+                Alta Cocina Italiana
+            </p>
+            
+            <h1 class="font-serif text-4xl font-medium leading-tight tracking-tight text-white drop-shadow-md sm:text-6xl">
+                Una experiencia gastronómica <span class="italic font-normal text-amber-200">pensando en ti</span>
+            </h1>
+
+            <!-- Contenedor del chatbot incrustado (embed) inmediatamente después de "pensando en ti" -->
+            <div id="chatbot-container" class="mt-8 w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-200/25 bg-stone-950/60 shadow-2xl backdrop-blur-md">
+                <div id="edge-chat" class="w-full" style="height: clamp(420px, 55vh, 520px);"></div>
+
+                <!-- SCRIPT DEL CHATBOT DE BOTPRESS EN MODO INLINE (EMBED) -->
+                <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+                <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+                <script>
+                  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/0e8bfce4-39d7-4011-866b-d2c32d9b8738/config")
+                    .then((res) => res.json())
+                    .then(({ webchat }) =>
+                      VdkEdgeWebchat.mount({ ...webchat, mode: "embed", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "0e8bfce4-39d7-4011-866b-d2c32d9b8738", target: document.getElementById("edge-chat") })
+                    )
+                </script>
+            </div>
+        </main>
+
+        <!-- Pie de página limpio -->
+        <footer class="flex items-center justify-center sm:justify-start opacity-0 animate-fade-in-up" style="animation-delay: 360ms;">
+            <p class="text-xs font-light text-stone-300/90 drop-shadow">
+                &copy; <span id="year"></span> Osteria Fiore &middot; Reservas &amp; Atención al Comensal
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+        });
+    </script>
+
+</body>
+      </html>
